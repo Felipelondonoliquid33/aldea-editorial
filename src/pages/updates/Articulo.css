@@ -1,0 +1,233 @@
+/* El detalle de un artículo: /updates/:slug
+   Usa los mismos tokens de color y las mismas fuentes que el resto del sitio. */
+
+.articulo {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}
+
+/* --- Hero ------------------------------------------------------------- */
+
+.articulo-hero {
+  position: relative;
+  width: 100vw;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.articulo-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Velo para que el titular se lea sobre cualquier foto */
+.articulo-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(29, 29, 29, 0.92) 0%,
+    rgba(29, 29, 29, 0.55) 35%,
+    rgba(29, 29, 29, 0.1) 70%
+  );
+  pointer-events: none;
+}
+
+.articulo-hero-texto {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 2em;
+  color: var(--color-light);
+}
+
+.articulo-hero-texto p.primary {
+  color: var(--color-accent);
+  padding-bottom: 0.5em;
+}
+
+.articulo-hero-texto h1 {
+  font-size: 7vw;
+  max-width: 18ch;
+}
+
+/* --- Cuerpo ----------------------------------------------------------- */
+
+.articulo-cuerpo {
+  width: 100vw;
+  padding: 4em 2em 6em 2em;
+  background-color: var(--color-light);
+}
+
+.articulo-volver {
+  display: inline-block;
+  margin-bottom: 2.5em;
+  color: var(--color-dark);
+  text-transform: uppercase;
+  font-family: "FK Screamer";
+  font-size: 18px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.articulo-volver:hover {
+  opacity: 1;
+}
+
+.articulo-resumen {
+  max-width: 26ch;
+  margin-bottom: 3em;
+  font-family: "FK Screamer";
+  text-transform: uppercase;
+  font-size: 3vw;
+  line-height: 0.95;
+  color: var(--color-dark);
+}
+
+/* La columna de lectura: 65-70 caracteres es el ancho cómodo para leer. */
+.articulo-texto {
+  max-width: 68ch;
+}
+
+.articulo-texto p {
+  margin-bottom: 1.5em;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.articulo-texto h2,
+.articulo-texto h3,
+.articulo-texto h4 {
+  margin: 2em 0 0.75em 0;
+  font-family: "FK Screamer";
+  text-transform: uppercase;
+  font-weight: 300;
+  line-height: 0.95;
+}
+
+.articulo-texto h2 {
+  font-size: 3.5vw;
+}
+
+.articulo-texto h3 {
+  font-size: 2.5vw;
+}
+
+.articulo-texto ul {
+  margin: 0 0 1.5em 1.25em;
+}
+
+.articulo-texto li {
+  margin-bottom: 0.6em;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.articulo-texto strong {
+  font-weight: 700;
+}
+
+.articulo-texto a {
+  color: var(--color-dark);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* --- Anterior / siguiente --------------------------------------------- */
+
+.articulo-vecinos {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  margin-top: 5em;
+  padding-top: 2em;
+  border-top: 1px solid rgba(29, 29, 29, 0.15);
+}
+
+.articulo-vecino {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  max-width: 40ch;
+  color: var(--color-dark);
+}
+
+.articulo-vecino span {
+  text-transform: uppercase;
+  font-family: "FK Screamer";
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.articulo-vecino strong {
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.articulo-vecino--der {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* --- Estado vacío ----------------------------------------------------- */
+
+.articulo-no-encontrado {
+  min-height: 70vh;
+  padding: 6em 2em;
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}
+
+.articulo-no-encontrado h1 {
+  font-size: 8vw;
+  margin-bottom: 0.4em;
+}
+
+.articulo-no-encontrado p {
+  margin-bottom: 2em;
+  font-size: 20px;
+}
+
+/* --- Móvil ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .articulo-hero {
+    height: 70vh;
+  }
+
+  .articulo-hero-texto h1 {
+    font-size: 11vw;
+  }
+
+  .articulo-resumen {
+    max-width: 100%;
+    font-size: 7vw;
+  }
+
+  .articulo-cuerpo {
+    padding: 3em 1.25em 4em 1.25em;
+  }
+
+  .articulo-texto h2 {
+    font-size: 8vw;
+  }
+
+  .articulo-texto h3 {
+    font-size: 6vw;
+  }
+
+  .articulo-vecinos {
+    flex-direction: column;
+    gap: 1.5em;
+  }
+
+  .articulo-vecino--der {
+    text-align: left;
+    margin-left: 0;
+  }
+}

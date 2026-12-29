@@ -1,0 +1,114 @@
+# Configuración de Decap CMS para Aldea
+#
+# Este archivo define el formulario que ve el cliente en /admin. No es código:
+# es la descripción de los campos. Si mañana hay que agregar un campo, se agrega
+# aquí y el formulario cambia solo.
+#
+# Desarrollo: `local_backend: true` + `npm run cms` en otra terminal.
+# Producción: borrar `local_backend`, descomentar `base_url` y `auth_endpoint`
+# cuando el Worker del proxy OAuth esté desplegado.
+
+# En desarrollo local, Decap se conecta a decap-server (un proxy que corre en tu
+# maquina) en vez de a GitHub. Se levanta con `npm run cms` en otra terminal.
+# En produccion esta linea se borra y el backend usa el proxy OAuth remoto.
+local_backend: true
+
+backend:
+  name: github
+  repo: Felipelondonoliquid33/aldea-web
+  branch: main
+  # --- PRODUCCIÓN: descomentar estas dos líneas cuando exista el Worker ------
+  # base_url: https://decap-oauth.TU-DOMINIO.workers.dev
+  # auth_endpoint: auth
+  # ---------------------------------------------------------------------------
+
+# Dónde se guardan las imágenes que sube el cliente.
+# OJO: public_folder debe coincidir con la ruta real dentro de public/ para que
+# las imágenes se sirvan bien en el sitio compilado.
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+# Idioma del panel. Decap trae es-ES incluido.
+locale: es
+
+# Cómo se escriben los archivos: sin comillas raras ni saltos que rompan el parser.
+slug:
+  encoding: unicode
+  clean_accents: true
+
+collections:
+  - name: articulos
+    label: "Lo que pasa"
+    label_singular: Artículo
+    folder: "content/articulos"
+    create: true
+    delete: true
+    # El nombre del archivo sale del título: "Taller de grabado" → taller-de-grabado.md
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    # Esto hace que cada artículo pase por Borrador → En revisión → Publicado.
+    # Sin esto, el cliente publica directo a main y no hay vuelta atrás.
+    # Requiere que el backend soporte Pull Requests (github sí, test no).
+    # publish_mode: editorial_workflow
+    summary: "{{titulo}} — {{categoria}}"
+    sortable_fields: ["fecha", "titulo", "orden"]
+    view_filters:
+      - label: "Solo destacados"
+        field: destacado
+        pattern: true
+    fields:
+      - label: Título
+        name: titulo
+        widget: string
+        hint: "Aparece en la tarjeta y en el titular del artículo. Entre 40 y 70 caracteres funciona mejor."
+
+      - label: Categoría
+        name: categoria
+        widget: select
+        options:
+          - Taller
+          - Ensayo
+          - Cowork
+          - Encuentro
+          - "La casa"
+        default: Taller
+        hint: "Se muestra en la tarjeta, arriba del título."
+
+      - label: Fecha
+        name: fecha
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: "Solo la fecha, sin hora."
+
+      - label: Imagen de portada
+        name: imagen
+        widget: image
+        hint: "Horizontal funciona mejor en la tarjeta. Si es muy pesada, el sitio carga lento."
+
+      - label: Resumen
+        name: resumen
+        widget: text
+        hint: "Una o dos frases. Se usa en la tarjeta y arriba del artículo."
+
+      - label: Cuerpo
+        name: body
+        widget: markdown
+        hint: "El texto completo. Se puede dar formato con la barra de arriba."
+
+      - label: Destacado en el inicio
+        name: destacado
+        widget: boolean
+        default: false
+        required: false
+        hint: "Si se marca, el artículo puede salir en las dos tarjetas del home."
+
+      - label: Orden
+        name: orden
+        widget: number
+        required: false
+        value_type: int
+        min: 1
+        hint: "Opcional. Menor número aparece primero. Si se deja vacío, se ordena por fecha."
